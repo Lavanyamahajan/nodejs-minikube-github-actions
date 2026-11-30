@@ -1,3 +1,4 @@
+
 name: Deploy to Minikube using GitHub Actions
 
 on: [push]
@@ -8,7 +9,7 @@ jobs:
     name: build Node.js Docker Image and deploy to minikube
 
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v5
 
     - name: Start minikube
       uses: medyagh/setup-minikube@master
@@ -18,11 +19,8 @@ jobs:
 
     - name: Build image
       run: |
-        export SHELL=/bin/bash
-        eval $(minikube -p minikube docker-env)
-        docker build -f ./Dockerfile -t devopshint/node-app:latest .
-        echo -n "verifying images:"
-        docker images
+        minikube image build -t devopshint/node-app:latest .
+        minikube image ls
 
     - name: Deploy to minikube
       run: |

@@ -20,10 +20,11 @@ spec:
 
 		spec:
 			containers:
-			- name: nodejs-app
-				image: "devopshint/node-app:latest"
-				ports:
-				- containerPort: 3000
+- name: nodejs-app
+	image: "devopshint/node-app:latest"
+	imagePullPolicy: IfNotPresent
+	ports:
+		- containerPort: 3000
 
 ---
 apiVersion: v1
