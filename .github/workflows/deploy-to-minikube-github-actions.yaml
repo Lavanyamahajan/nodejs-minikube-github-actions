@@ -22,9 +22,13 @@ jobs:
         minikube image build -t devopshint/node-app:latest .
         minikube image ls
 
-    - name: Deploy to minikube
+        - name: Deploy to minikube
       run: |
         kubectl apply -f k8s-node-app.yaml
+        kubectl rollout status deployment/nodejs-app --timeout=60s || true
+        kubectl get pods -o wide
+        kubectl describe pods
+        kubectl logs deployment/nodejs-app --all-containers=true || true
 
     - name: Test service URLs
       run: |
