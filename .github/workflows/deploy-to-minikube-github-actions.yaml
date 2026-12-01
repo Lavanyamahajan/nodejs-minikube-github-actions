@@ -9,28 +9,28 @@ jobs:
     name: build Node.js Docker Image and deploy to minikube
 
     steps:
-    - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
 
-    - name: Start minikube
-      uses: medyagh/setup-minikube@master
+      - name: Start minikube
+        uses: medyagh/setup-minikube@master
 
-    - name: Try the cluster !
-      run: kubectl get pods -A
+      - name: Try the cluster !
+        run: kubectl get pods -A
 
-    - name: Build image
-      run: |
-        minikube image build -t devopshint/node-app:latest .
-        minikube image ls
+      - name: Build image
+        run: |
+          minikube image build -t devopshint/node-app:latest .
+          minikube image ls
 
-        - name: Deploy to minikube
-      run: |
-        kubectl apply -f k8s-node-app.yaml
-        kubectl rollout status deployment/nodejs-app --timeout=60s || true
-        kubectl get pods -o wide
-        kubectl describe pods
-        kubectl logs deployment/nodejs-app --all-containers=true || true
+      - name: Deploy to minikube
+        run: |
+          kubectl apply -f k8s-node-app.yaml
+          kubectl rollout status deployment/nodejs-app --timeout=60s || true
+          kubectl get pods -o wide
+          kubectl describe pods
+          kubectl logs deployment/nodejs-app --all-containers=true || true
 
-    - name: Test service URLs
-      run: |
-        minikube service list
-        minikube service nodejs-app --url
+      - name: Test service URLs
+        run: |
+          minikube service list
+          minikube service nodejs-app --url
